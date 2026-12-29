@@ -28,10 +28,9 @@ jobs:
       - run: npm run validate-activities
       - run: npm run lint
       - run: npm test
+      # Served from the custom domain root (see public/CNAME), so no base path.
+      # Without a custom domain, add: env: BASE_PATH: /${{ github.event.repository.name }}/
       - run: npm run build
-        env:
-          # Serve from https://<user>.github.io/<repo>/
-          BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

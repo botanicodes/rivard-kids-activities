@@ -11,15 +11,15 @@ const randomItem = <T>(items: readonly T[], random: () => number): T => {
   return item;
 };
 
-/** Pick a random activity, avoiding the previous pick when there is a choice. */
+/** Pick a random activity, avoiding the given ids when there is a choice. */
 export const pickActivity = (
   activities: Activity[],
-  previousId?: string,
+  avoid?: string | string[],
   random: () => number = Math.random,
 ): Activity => {
-  const candidates =
-    activities.length > 1 ? activities.filter((a) => a.id !== previousId) : activities;
-  return randomItem(candidates, random);
+  const avoidIds = new Set(avoid === undefined ? [] : [avoid].flat());
+  const candidates = activities.filter((a) => !avoidIds.has(a.id));
+  return randomItem(candidates.length > 0 ? candidates : activities, random);
 };
 
 /**
@@ -32,21 +32,14 @@ export const buildSpinSequence = (
   length: number,
   random: () => number = Math.random,
 ): Activity[] => {
-  const sequence: Activity[] = [];
-  let last: string | undefined;
+  // Build backward from the winner so each entry only has to differ from the
+  // one after it. That is always possible with 2+ activities.
+  const sequence: Activity[] = [final];
 
-  for (let i = 0; i < length - 1; i++) {
-    const next = pickActivity(activities, last, random);
-    sequence.push(next);
-    last = next.id;
+  while (sequence.length < length) {
+    sequence.unshift(pickActivity(activities, sequence[0]?.id, random));
   }
 
-  // Avoid showing the winner twice in a row right at the end.
-  if (activities.length > 1 && sequence.at(-1)?.id === final.id) {
-    sequence[sequence.length - 1] = pickActivity(activities, final.id, random);
-  }
-
-  sequence.push(final);
   return sequence;
 };
 
