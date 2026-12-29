@@ -46,7 +46,9 @@ The JSON file is the simplest and most reliable. The app also supports pointing 
 
 1. Push this repo to GitHub.
 2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push to `main`. The workflow in `.github/workflows/deploy.yml` lints, tests, builds and publishes to `https://<your-user>.github.io/<repo-name>/`.
+3. Push to `main`. The workflow in `.github/workflows/deploy.yml` lints, tests, builds and publishes the site.
+
+The site is served at the custom domain **https://activity.botanicodes.dev**, set in [`public/CNAME`](public/CNAME), so it builds with a base path of `/`. To serve from `https://<user>.github.io/<repo-name>/` instead, delete `public/CNAME` and set `BASE_PATH: /<repo-name>/` on the build step in the workflow.
 
 Tip: on a phone or tablet, open the site and use "Add to Home Screen" so the kids can launch it like an app.
 

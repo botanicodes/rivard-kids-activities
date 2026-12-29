@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// When deployed to GitHub Pages the site lives at /<repo-name>/.
-// The deploy workflow sets BASE_PATH; locally it defaults to "/".
+// The site is served from the root of its custom domain, so the base is "/".
+// Set BASE_PATH (e.g. "/<repo-name>/") only when serving from <user>.github.io/<repo-name>/.
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [react(), tailwindcss()],
