@@ -1,0 +1,9 @@
+{
+  "$comment": "Add, edit or remove chores here. Fields: id (unique, kebab-case), title, emoji. Run `npm run validate-activities` to check your changes.",
+  "chores": [
+    { "id": "clean-your-room", "title": "Clean your room", "emoji": "🛏️" },
+    { "id": "clean-the-basement", "title": "Clean the basement", "emoji": "🧺" },
+    { "id": "sweep-kitchen-and-dining-room", "title": "Sweep the kitchen and dining room", "emoji": "🧹" },
+    { "id": "put-away-toys", "title": "Put away some toys", "emoji": "🧸" }
+  ]
+}

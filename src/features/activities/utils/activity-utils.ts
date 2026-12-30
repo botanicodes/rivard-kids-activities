@@ -1,4 +1,4 @@
-import type { Activity, LocationFilter } from '../types';
+import type { Activity, LocationFilter, PickItem } from '../types';
 
 export const filterByLocation = (activities: Activity[], filter: LocationFilter) =>
   filter === 'any'
@@ -11,12 +11,12 @@ const randomItem = <T>(items: readonly T[], random: () => number): T => {
   return item;
 };
 
-/** Pick a random activity, avoiding the given ids when there is a choice. */
-export const pickActivity = (
-  activities: Activity[],
+/** Pick a random item, avoiding the given ids when there is a choice. */
+export const pickActivity = <T extends PickItem>(
+  activities: T[],
   avoid?: string | string[],
   random: () => number = Math.random,
-): Activity => {
+): T => {
   const avoidIds = new Set(avoid === undefined ? [] : [avoid].flat());
   const candidates = activities.filter((a) => !avoidIds.has(a.id));
   return randomItem(candidates.length > 0 ? candidates : activities, random);
@@ -26,15 +26,15 @@ export const pickActivity = (
  * Build the list of activities shown while "spinning". Consecutive entries
  * never repeat, and the last entry is the final pick.
  */
-export const buildSpinSequence = (
-  activities: Activity[],
-  final: Activity,
+export const buildSpinSequence = <T extends PickItem>(
+  activities: T[],
+  final: T,
   length: number,
   random: () => number = Math.random,
-): Activity[] => {
+): T[] => {
   // Build backward from the winner so each entry only has to differ from the
   // one after it. That is always possible with 2+ activities.
-  const sequence: Activity[] = [final];
+  const sequence: T[] = [final];
 
   while (sequence.length < length) {
     sequence.unshift(pickActivity(activities, sequence[0]?.id, random));

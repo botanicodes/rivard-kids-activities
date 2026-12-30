@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import type { Activity } from '../types';
+import type { PickItem } from '../types';
 import {
   buildSpinDelays,
   buildSpinSequence,
@@ -9,29 +9,29 @@ import {
 
 const SPIN_TICKS = 24;
 
-type UseActivitySpinnerOptions = {
-  activities: Activity[];
+type UseActivitySpinnerOptions<T extends PickItem> = {
+  activities: T[];
   /** Skip the cycling animation (e.g. when the user prefers reduced motion). */
   instant?: boolean;
-  onTick?: (activity: Activity) => void;
-  onComplete?: (activity: Activity) => void;
+  onTick?: (activity: T) => void;
+  onComplete?: (activity: T) => void;
 };
 
-export type SpinnerState = {
-  current: Activity | null;
+export type SpinnerState<T extends PickItem> = {
+  current: T | null;
   /** Increments on every change so animations replay even for the same activity. */
   tick: number;
   isSpinning: boolean;
   isDone: boolean;
 };
 
-export const useActivitySpinner = ({
+export const useActivitySpinner = <T extends PickItem>({
   activities,
   instant = false,
   onTick,
   onComplete,
-}: UseActivitySpinnerOptions) => {
-  const [state, setState] = useState<SpinnerState>({
+}: UseActivitySpinnerOptions<T>) => {
+  const [state, setState] = useState<SpinnerState<T>>({
     current: null,
     tick: 0,
     isSpinning: false,

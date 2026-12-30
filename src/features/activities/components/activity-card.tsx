@@ -2,21 +2,18 @@ import { AnimatePresence, motion } from 'motion/react';
 
 import { cn } from '@/utils/cn';
 
-import type { Activity } from '../types';
+import type { PickItem } from '../types';
 
 type ActivityCardProps = {
-  activity: Activity | null;
+  activity: PickItem | null;
   tick: number;
   isSpinning: boolean;
   isDone: boolean;
-};
-
-const categoryLabels: Record<Activity['category'], string> = {
-  active: '🏃 Get moving',
-  creative: '🎨 Get creative',
-  brainy: '🧠 Brain power',
-  games: '🎲 Game time',
-  building: '🔨 Build it',
+  /** Small label shown under the final pick. */
+  badge?: string;
+  /** What to show before the first pick. */
+  emptyEmoji: string;
+  emptyText: string;
 };
 
 export const ActivityCard = ({
@@ -24,6 +21,9 @@ export const ActivityCard = ({
   tick,
   isSpinning,
   isDone,
+  badge,
+  emptyEmoji,
+  emptyText,
 }: ActivityCardProps) => (
   <motion.div
     className={cn(
@@ -75,14 +75,14 @@ export const ActivityCard = ({
             >
               {activity.title}
             </p>
-            {isDone && (
+            {isDone && badge && (
               <motion.span
                 className="rounded-full bg-violet-100 px-3 py-1 text-sm font-semibold text-violet-700"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
               >
-                {categoryLabels[activity.category]}
+                {badge}
               </motion.span>
             )}
           </motion.div>
@@ -98,11 +98,9 @@ export const ActivityCard = ({
               animate={{ rotate: [0, 10, -10, 0], y: [0, -8, 0] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
             >
-              🤔
+              {emptyEmoji}
             </motion.span>
-            <p className="text-2xl font-bold text-slate-500">
-              Bored? Let&apos;s find something fun!
-            </p>
+            <p className="text-2xl font-bold text-slate-500">{emptyText}</p>
           </motion.div>
         )}
       </AnimatePresence>
