@@ -26,7 +26,15 @@ All activities live in **[`public/data/activities.json`](public/data/activities.
 
 3. Commit to `main`. The GitHub Action validates the file and redeploys in about a minute.
 
-Run `npm run validate-activities` locally to check your edits before committing.
+## Adding or removing chores
+
+Tap **🧹 Chores** at the top of the app to switch from fun activities to chores. Chores live in **[`public/data/chores.json`](public/data/chores.json)** and only need an `id`, `title` and `emoji`:
+
+```json
+{ "id": "put-away-toys", "title": "Put away some toys", "emoji": "🧸" }
+```
+
+Run `npm run validate-activities` locally to check either file before committing.
 
 ### Why a JSON file?
 
@@ -40,7 +48,7 @@ For a static site on GitHub Pages, these were the realistic options:
 | GitHub Issues with a label | GitHub app | Nice UI, kids could "suggest" ideas | API rate limits (60 req/hr unauthenticated); overkill |
 | Browser `localStorage` | In the app | Instant, no GitHub needed | Per device only, easy to lose |
 
-The JSON file is the simplest and most reliable. The app also supports pointing at any other JSON URL with the same shape: set `VITE_ACTIVITIES_URL` at build time (for example to a Gist raw URL) and no code changes are needed.
+The JSON file is the simplest and most reliable. The app also supports pointing at any other JSON URL with the same shape: set `VITE_ACTIVITIES_URL` (or `VITE_CHORES_URL`) at build time (for example to a Gist raw URL) and no code changes are needed.
 
 ## Deploying to GitHub Pages
 
@@ -70,7 +78,7 @@ src/
   components/          # shared UI (button, spinner, layouts)
   config/              # env/config
   features/
-    activities/        # the activity picker feature
+    activities/        # the activity and chore picker feature
       api/             # data fetching (React Query + zod validation)
       components/      # picker, animated card, filter, spin button
       hooks/           # spin/cycle logic
@@ -86,6 +94,7 @@ ESLint enforces the Bulletproof React rules: kebab-case file names, and one-way 
 
 ## Features
 
+- 🧹 Fun / Chores switch (remembered between visits)
 - 🎰 Slot-machine style cycling that slows down before landing
 - 🎊 Confetti, wiggle animation and a "ta-da" sound on the final pick
 - 🏠🌳 Inside / Outside filter (remembered between visits)

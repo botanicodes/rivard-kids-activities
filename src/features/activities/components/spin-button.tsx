@@ -1,10 +1,17 @@
 import { motion } from 'motion/react';
 
+export type SpinButtonLabels = {
+  start: string;
+  spinning: string;
+  again: string;
+};
+
 type SpinButtonProps = {
   onClick: () => void;
   isSpinning: boolean;
   hasPicked: boolean;
   disabled?: boolean;
+  labels: SpinButtonLabels;
 };
 
 export const SpinButton = ({
@@ -12,6 +19,7 @@ export const SpinButton = ({
   isSpinning,
   hasPicked,
   disabled,
+  labels,
 }: SpinButtonProps) => (
   <motion.button
     type="button"
@@ -24,6 +32,6 @@ export const SpinButton = ({
     animate={isSpinning ? { scale: [1, 0.96, 1] } : { scale: 1 }}
     transition={isSpinning ? { duration: 0.4, repeat: Infinity } : { type: 'spring' }}
   >
-    {isSpinning ? 'Picking… 🎰' : hasPicked ? 'Pick Again! 🔄' : 'What Should I Do? 🎉'}
+    {isSpinning ? labels.spinning : hasPicked ? labels.again : labels.start}
   </motion.button>
 );
